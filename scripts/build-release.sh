@@ -19,7 +19,7 @@ plist="$app/Contents/Info.plist"
 for key in NSMicrophoneUsageDescription NSAudioCaptureUsageDescription NSScreenCaptureUsageDescription; do
     [[ $(plutil -extract "$key" raw "$plist") =~ [^[:space:]] ]]
 done
-lipo -verify_arch arm64 "$app/Contents/MacOS/Tocaia"
+lipo "$app/Contents/MacOS/Tocaia" -verify_arch arm64
 
 if [[ -n ${RELEASE_TAG:-} ]]; then
     version=$(plutil -extract CFBundleShortVersionString raw "$plist")
