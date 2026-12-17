@@ -2,7 +2,7 @@
 
 Tocaia ships as a Developer ID signed, notarized app for Apple Silicon
 on macOS 26 or later. The download name stays the same across versions
-so the README points directly to the latest ZIP.
+so the README points directly to the latest DMG.
 
 ## GitHub Actions
 
@@ -34,28 +34,40 @@ Keep keys outside the checkout and restrict tag creation to maintainers.
 2. Run `just release vX.Y.Z` from a clean checkout. The recipe updates
    `MARKETING_VERSION` when needed and pushes the branch and new tag
    together. The workflow checks the tag against the built app.
-3. Watch the Release workflow. It signs with hardened runtime and a
-   secure timestamp, submits the ZIP to Apple and keeps the submitted
-   archive in a draft with its SHA-256 digest, commit and submission ID.
-4. After Apple accepts the submission, the workflow staples the ticket
-   to the app, creates a fresh ZIP and verifies the extracted app with
-   codesign, stapler and Gatekeeper. It publishes the final ZIP, SHA-256
-   file and release notes.
+3. The release job signs the app with hardened runtime and a secure
+   timestamp. It creates a compressed disk image with the app and
+   an Applications shortcut, signs the image and submits it to Apple.
+   A draft holds the image, commit, submission ID and SHA-256 digest.
+4. After Apple accepts the image, the workflow staples the ticket to
+   the DMG and mounts it read-only. It checks both signatures, the
+   shortcut, app version, microphone entitlement and Gatekeeper results.
+   The published checksum covers the stapled image.
 
-If Apple takes longer than 45 minutes, rerun the failed release job.
-The job checks the draft digest, commit, signature and app version and
-resumes the same submission. For a rejected submission, review the
-Apple notary log, fix the cause and release a new version.
+If Apple takes longer than 45 minutes, rerun the failed job. It checks
+the draft commit and matches the image to its original or stapled
+digest before resuming. For a rejected submission, review the Apple
+notary log, fix the cause and release a new version.
 
-## Verify a published ZIP
+## Homebrew
 
-Run these commands in an empty directory on macOS.
+The [Tocaia tap](https://github.com/c3-oss/homebrew-tocaia) checks for
+stable releases hourly. It compares the downloaded image with the
+published checksum and GitHub’s asset digest before updating the cask.
+To sync immediately after a release, run
 
 ```sh
-gh release download --repo c3-oss/tocaia --pattern 'Tocaia-macOS-arm64.zip*'
-shasum -a 256 -c Tocaia-macOS-arm64.zip.sha256
-ditto -x -k Tocaia-macOS-arm64.zip .
-codesign --verify --deep --strict Tocaia.app
-xcrun stapler validate Tocaia.app
-spctl --assess --type execute --verbose=2 Tocaia.app
+gh workflow run update.yml --repo c3-oss/homebrew-tocaia
+```
+
+## Verify a published DMG
+
+Run these commands from the repository root on macOS with
+`APPLE_TEAM_ID` set to the signing team ID.
+
+```sh
+version=$(gh release view --json tagName --jq .tagName)
+mkdir -p build/dist
+gh release download "$version" --pattern 'Tocaia-macOS-arm64.dmg*' --dir build/dist --clobber
+(cd build/dist && shasum -a 256 -c Tocaia-macOS-arm64.dmg.sha256)
+RELEASE_TAG="$version" scripts/verify-dmg.sh build/dist/Tocaia-macOS-arm64.dmg
 ```

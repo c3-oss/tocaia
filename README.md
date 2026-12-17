@@ -9,7 +9,7 @@ transcribes both sides of the conversation. When someone asks which
 pull request fixed a bug or what the team decided last week, a small
 card can bring the answer into view while you stay in the call.
 
-**[Download Tocaia for Mac][download]** · [All releases][tag-url] · [User guide][docs-usage]
+**[Download Tocaia for Mac (.dmg)][download]** · [Homebrew](#homebrew) · [All releases][tag-url] · [User guide][docs-usage]
 
 Requires an Apple Silicon Mac running macOS Tahoe 26 or later and an
 OpenAI API key with access to Realtime transcription. Your API provider
@@ -21,24 +21,38 @@ bills usage to your account.
 [rel-url]: https://github.com/c3-oss/tocaia/actions/workflows/release.yml
 [tag-shield]: https://img.shields.io/github/tag/c3-oss/tocaia.svg?logo=git&logoColor=FFF&style=flat-square
 [tag-url]: https://github.com/c3-oss/tocaia/releases
-
-
-[download]: https://github.com/c3-oss/tocaia/releases/latest/download/Tocaia-macOS-arm64.zip
+[download]: https://github.com/c3-oss/tocaia/releases/latest/download/Tocaia-macOS-arm64.dmg
 
 ## Install
 
-1. [Download the ZIP][download] and double-click it in Finder.
-2. Drag **Tocaia.app** into **Applications** and open it from there.
-3. Allow microphone and system audio access during setup. Check
-   **Settings → Privacy** in Tocaia if either source is unavailable.
-   Screen capture is optional and has a separate permission.
+### Disk image
 
-Each release includes a Developer ID signature, a stapled Apple
-notarization ticket and a [SHA-256 checksum][checksum] for the ZIP.
+1. [Download and open the DMG][download].
+2. Drag **Tocaia** onto the **Applications** shortcut in the window.
+3. Eject the disk image and open Tocaia from Applications.
 
-[checksum]: https://github.com/c3-oss/tocaia/releases/latest/download/Tocaia-macOS-arm64.zip.sha256
+The disk image includes a Developer ID signature and a stapled Apple
+notarization ticket. [Download the SHA-256 checksum][checksum] to verify it.
+
+[checksum]: https://github.com/c3-oss/tocaia/releases/latest/download/Tocaia-macOS-arm64.dmg.sha256
+
+### Homebrew
+
+Install from the [Tocaia tap](https://github.com/c3-oss/homebrew-tocaia).
+
+```sh
+brew tap c3-oss/tocaia
+brew trust --cask c3-oss/tocaia/tocaia
+brew install --cask c3-oss/tocaia/tocaia
+```
+
+Run `brew upgrade --cask tocaia` to update.
 
 ## Your first meeting
+
+Allow microphone and system audio access during setup. Check
+**Settings → Privacy** in Tocaia if either source is unavailable.
+Screen capture is optional and has a separate permission.
 
 1. Open **Settings → AI Tools**. Save your OpenAI transcription key
    and select **Test**. For live suggestions and summaries, also set
@@ -217,8 +231,8 @@ reference that doesn't exist, that is a bug — report it.
 ## Releases
 
 The [release workflow][release-workflow] tests the tagged version,
-signs the app, submits it to Apple and checks the stapled ticket before
-publishing the ZIP and checksum. See the [distribution guide](docs/distribution.md)
+signs the app and disk image, then checks Apple’s notarization ticket
+and the mounted app before publishing the DMG and checksum. See the [distribution guide](docs/distribution.md)
 for signing setup and release checks.
 
 [release-workflow]: .github/workflows/release.yml

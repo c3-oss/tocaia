@@ -18,9 +18,9 @@ Read the current scope in `INTENT.md` and the [distribution guide](../../docs/di
    and screenshots. Check README installation instructions and links.
 4. Verify that Release uses a clean macOS runner, the locked workspace,
    the arm64 destination and the expected Developer ID team.
-5. On publication, download the ZIP and checksum. Verify the checksum,
-   signature, stapled ticket and Gatekeeper assessment as described in
-   the distribution guide.
+5. On publication, verify the DMG checksum, signatures, stapled ticket,
+   Applications shortcut and Gatekeeper assessments as described in the
+   distribution guide. Check that the Homebrew cask matches the release.
 
 Report test results, tag and version, user-visible changes, scope
 differences, verification results and blockers.
