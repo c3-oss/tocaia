@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_notes": {
+    "purpose": "Claude Code project settings for Tocaia. Read INTENT.md for product direction and trade-offs, AGENTS.md for canonical repository rules, and docs/agents.md for specialist-agent routing. Domain skills live in .codex/skills; mirrored specialist agents live in .claude/agents.",
+    "hookNotes": [
+      "SessionStart prints the current tocaia boundaries from INTENT.md so every session begins oriented."
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '\\n=== tocaia boundaries (from INTENT.md) ===\\n- Native macOS app: Tocaia app target + TocaiaUI + TocaiaCore.\\n- TocaiaCore imports no SwiftUI/AppKit; TocaiaUI owns presentation only.\\n- Live services are default; TOCAIA_USE_STUBS=1 opts into stubs.\\n- Audio starts only when a meeting starts, never at launch. Pause is a real pause.\\n- MCP is read-only, bounded, and subprocess-supervised.\\n- Config and API keys live in ~/.tocaia/config.json with restrictive permissions.\\nRead INTENT.md end-to-end before proposing anything substantial; then AGENTS.md and docs/agents.md.\\n===\\n\\n'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '\\n=== tocaia boundaries (from INTENT.md) ===\\n- Native macOS app: Tocaia app target + TocaiaUI + TocaiaCore.\\n- TocaiaCore imports no SwiftUI/AppKit; TocaiaUI owns presentation only.\\n- Live services are default; TOCAIA_USE_STUBS=1 opts into stubs.\\n- Audio starts only when a meeting starts, never at launch. Pause is a real pause.\\n- MCP is read-only, bounded, and subprocess-supervised.\\n- Config and API keys live in ~/.tocaia/config.json with restrictive permissions.\\nRead INTENT.md end-to-end before proposing anything substantial; then AGENTS.md and docs/agents.md.\\n===\\n\\n'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+// Per-developer signing identity. Copy `Local.xcconfig.example` to
+// `Local.xcconfig` (gitignored) and drop your Apple Developer Team ID
+// in there. CI builds with CODE_SIGNING_ALLOWED=NO so the include is
+// optional via `#include?` and skipped cleanly when the file is absent.
+#include? "Local.xcconfig"

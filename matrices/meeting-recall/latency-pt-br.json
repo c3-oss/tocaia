@@ -1,0 +1,17 @@
+{
+  "id": "latency-pt-br",
+  "language": "pt-BR",
+  "participants": [
+    {
+      "name": "Ana",
+      "voice": "coral"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Ana",
+      "text": "Para o teste da reunião, a equipe aprovou reduzir a latência da busca para trezentos e vinte milissegundos. A Marina vai atualizar o alerta na sexta-feira. Alguém lembra qual foi o limite de latência aprovado para a busca?",
+      "pauseAfterSeconds": 1.5
+    }
+  ]
+}

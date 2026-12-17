@@ -1,0 +1,53 @@
+{
+  "name" : "openrouter-models",
+  "description" : "OpenRouter :nitro models across 3 Tocaia baseline scenarios — comparison vs grok-4.3 baseline.",
+  "models" : [
+    {
+      "id" : "openai/gpt-oss-120b:nitro",
+      "label" : "gpt-oss-120b",
+      "providerID" : "openrouter",
+      "baseURL" : "https://openrouter.ai/api/v1",
+      "apiKeyEnv" : "TOCAIA_OPENROUTER_API_KEY",
+      "maxTokens" : 2000,
+      "reasoningEffort" : "low"
+    },
+    {
+      "id" : "z-ai/glm-4.7:nitro",
+      "label" : "glm-4.7",
+      "providerID" : "openrouter",
+      "baseURL" : "https://openrouter.ai/api/v1",
+      "apiKeyEnv" : "TOCAIA_OPENROUTER_API_KEY",
+      "temperature" : 0.2,
+      "maxTokens" : 2000
+    },
+    {
+      "id" : "qwen/qwen3-32b:nitro",
+      "label" : "qwen3-32b",
+      "providerID" : "openrouter",
+      "baseURL" : "https://openrouter.ai/api/v1",
+      "apiKeyEnv" : "TOCAIA_OPENROUTER_API_KEY",
+      "temperature" : 0.2,
+      "maxTokens" : 2000
+    },
+    {
+      "id" : "minimax/minimax-m2.5:nitro",
+      "label" : "minimax-m2.5",
+      "providerID" : "openrouter",
+      "baseURL" : "https://openrouter.ai/api/v1",
+      "apiKeyEnv" : "TOCAIA_OPENROUTER_API_KEY",
+      "temperature" : 0.2,
+      "maxTokens" : 2000
+    }
+  ],
+  "scenarios" : [
+    { "id" : "tocaia-fixture-recall-pt-br" },
+    { "id" : "tocaia-mcp-rollout-status-pt-br" },
+    { "id" : "tocaia-realtime-bump-status-pt-br" }
+  ],
+  "shared" : {
+    "speedup" : 1.5,
+    "language" : "pt-BR",
+    "liveGraceSeconds" : 60,
+    "inputContext" : "Reunião de eng do projeto Tocaia (C3-OSS, OSS público). Org no GitHub é c3-oss; repo principal é tocaia. Sub-módulos: TocaiaCore (library Swift), tocaiactl (CLI), TocaiaUI (SwiftUI shell). STT pode garbar termos técnicos: 'MCP' pode virar 'M-C-P' ou 'empece'; 'Realtime' pode virar 'real time'. Em CamelCase, busque também sem espaço (FileAudioCaptureService em vez de 'file audio capture service'). Números podem perder pontos."
+  }
+}

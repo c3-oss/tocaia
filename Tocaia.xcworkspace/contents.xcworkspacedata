@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:Tocaia.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:TocaiaCore">
+   </FileRef>
+   <FileRef
+      location = "group:TocaiaUI">
+   </FileRef>
+</Workspace>

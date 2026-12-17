@@ -1,0 +1,31 @@
+{
+  "name" : "v3-baseline",
+  "description" : "V3 prompt baseline (no tuning) — grok-4.3 + gpt-5.4-mini default params.",
+  "models" : [
+    {
+      "id" : "grok-4.3",
+      "label" : "grok-4.3 (V3)",
+      "providerID" : "xai",
+      "baseURL" : "https://api.x.ai/v1",
+      "apiKeyEnv" : "TOCAIA_XAI_API_KEY"
+    },
+    {
+      "id" : "gpt-5.4-mini",
+      "label" : "gpt-5.4-mini (V3)",
+      "providerID" : "openai",
+      "baseURL" : "https://api.openai.com/v1",
+      "apiKeyEnv" : "TOCAIA_OPENAI_API_KEY"
+    }
+  ],
+  "scenarios" : [
+    { "id" : "tocaia-fixture-recall-pt-br" },
+    { "id" : "tocaia-mcp-rollout-status-pt-br" },
+    { "id" : "tocaia-realtime-bump-status-pt-br" }
+  ],
+  "shared" : {
+    "speedup" : 1.5,
+    "language" : "pt-BR",
+    "liveGraceSeconds" : 60,
+    "inputContext" : "Reunião de eng do projeto Tocaia (C3-OSS, OSS público). Org no GitHub é c3-oss; repo principal é tocaia. Sub-módulos: TocaiaCore (library Swift), tocaiactl (CLI), TocaiaUI (SwiftUI shell). STT pode garbar termos técnicos: 'MCP' pode virar 'M-C-P' ou 'empece'; 'Realtime' pode virar 'real time'. Em CamelCase, busque também sem espaço (FileAudioCaptureService em vez de 'file audio capture service'). Números podem perder pontos."
+  }
+}

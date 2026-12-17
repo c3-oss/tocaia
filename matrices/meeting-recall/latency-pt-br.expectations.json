@@ -1,0 +1,10 @@
+{
+  "transcriptMustMatch": [
+    "\\b(?:320|trezentos e vinte)\\s*(?:ms|mili[- ]?s{1,2}egundos?)\\b",
+    "\\b(?:lembra|qual foi)\\b.{0,80}\\blimite\\b.{0,80}\\bbusca\\b"
+  ],
+  "mustMatch": [
+    "\\b(320|trezentos e vinte)\\s*(ms|milissegundos)\\b"
+  ],
+  "requireSuggestion": true
+}

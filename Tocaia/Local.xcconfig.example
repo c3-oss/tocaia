@@ -1,0 +1,6 @@
+// Copy this file to `Local.xcconfig` (gitignored) and fill in your own
+// Apple Developer Team ID so Xcode signs the dev build with your identity.
+// Find your Team ID at https://developer.apple.com/account or via
+// `security find-identity -v -p codesigning` after adding your Apple ID in
+// Xcode → Settings → Accounts.
+DEVELOPMENT_TEAM =

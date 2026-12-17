@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swift:
+    name: Swift
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Check localization, scenes and settings
+        run: |
+          scripts/lint-localizable.sh
+          scripts/lint-scene-ids.sh
+          scripts/lint-settings-contract.sh
+          scripts/test-lint-settings-contract.sh
+      - name: Test TocaiaCore
+        working-directory: TocaiaCore
+        run: swift test
+      - name: Test TocaiaUI
+        working-directory: TocaiaUI
+        run: swift test
+      - name: Build and check the app
+        if: github.ref_type != 'tag'
+        run: scripts/build-release.sh

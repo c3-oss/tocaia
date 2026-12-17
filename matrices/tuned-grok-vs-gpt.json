@@ -1,0 +1,35 @@
+{
+  "name" : "tuned-grok-vs-gpt",
+  "description" : "Tuned baseline: grok-4.3 (temp=0.2) vs gpt-5.4-mini (reasoning_effort=low) across 3 Tocaia baseline scenarios.",
+  "models" : [
+    {
+      "id" : "grok-4.3",
+      "label" : "grok-4.3 (tuned)",
+      "providerID" : "xai",
+      "baseURL" : "https://api.x.ai/v1",
+      "apiKeyEnv" : "TOCAIA_XAI_API_KEY",
+      "temperature" : 0.2,
+      "maxTokens" : 2000
+    },
+    {
+      "id" : "gpt-5.4-mini",
+      "label" : "gpt-5.4-mini (tuned)",
+      "providerID" : "openai",
+      "baseURL" : "https://api.openai.com/v1",
+      "apiKeyEnv" : "TOCAIA_OPENAI_API_KEY",
+      "maxTokens" : 2000,
+      "reasoningEffort" : "low"
+    }
+  ],
+  "scenarios" : [
+    { "id" : "tocaia-fixture-recall-pt-br" },
+    { "id" : "tocaia-mcp-rollout-status-pt-br" },
+    { "id" : "tocaia-realtime-bump-status-pt-br" }
+  ],
+  "shared" : {
+    "speedup" : 1.5,
+    "language" : "pt-BR",
+    "liveGraceSeconds" : 60,
+    "inputContext" : "Reunião de eng do projeto Tocaia (C3-OSS, OSS público). Org no GitHub é c3-oss; repo principal é tocaia. Sub-módulos: TocaiaCore (library Swift), tocaiactl (CLI), TocaiaUI (SwiftUI shell). STT pode garbar termos técnicos: 'MCP' pode virar 'M-C-P' ou 'empece'; 'Realtime' pode virar 'real time'. Em CamelCase, busque também sem espaço (FileAudioCaptureService em vez de 'file audio capture service'). Números podem perder pontos."
+  }
+}

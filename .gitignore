@@ -1,0 +1,73 @@
+################################
+### Xcode project .gitignore ###
+################################
+
+### macOS ###
+
+.DS_Store
+
+### User settings and such ###
+
+xcuserdata/
+
+### Build Artifacts ###
+
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+xcuserdata
+profile
+*.moved-aside
+DerivedData
+.idea/
+*.xccheckout
+build/
+Tocaia.xcworkspace/xcuserdata/
+TocaiaCore/.build/
+TocaiaUI/.build/
+
+### Swift Package Manager ###
+
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.build/
+Package.resolved
+!TocaiaCore/Package.resolved
+!TocaiaUI/Package.resolved
+!Tocaia.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+### Playgrounds ###
+
+timeline.xctimeline
+playground.xcworkspace
+
+### Screenshots and ad-hoc captures ###
+
+# Screenshots dropped on the repo root by macOS or scripts.
+# Move intentional shots under docs/screenshots/ if you want to commit them.
+SCR-*.png
+report-*.png
+
+.env
+
+# Built CLI binaries produced by `just build-ctl`.
+bin/
+
+### Validation harness — local-only artifacts ###
+
+# Generated meeting audio + sidecars. Regenerable via /tocaia-fixture
+# or `tocaiactl fixtures generate-audio`. Burns OpenAI TTS credits;
+# never check the .wav into git.
+fixtures/
+!TocaiaCore/Sources/TocaiaCore/Fixtures/
+!TocaiaCore/Tests/TocaiaCoreTests/Fixtures/
+
+# Outputs of `tocaiactl matrix run` (report.json/.txt + per-cell JSONL).
+matrix-runs/
+
+### Signing — per-developer, never commit ###
+
+Tocaia/Local.xcconfig
+*.p8
+*.p12
