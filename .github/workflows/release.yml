@@ -42,14 +42,14 @@ jobs:
       - name: Build and validate version
         if: steps.check.outputs.state != 'pending'
         run: scripts/build-release.sh
-      - name: Sign with Developer ID
+      - name: Sign the app and disk image with Developer ID
         if: steps.check.outputs.state != 'pending'
         env:
           APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: scripts/sign-release.sh
-      - name: Notarize, staple and publish
+      - name: Notarize, verify and publish the DMG
         env:
           GH_TOKEN: ${{ github.token }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
