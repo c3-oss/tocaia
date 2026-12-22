@@ -6,6 +6,10 @@ and trade-offs — it is the gate every substantial proposal passes through.
 `CLAUDE.md` points here to avoid duplicated guidance. Use `docs/agents.md`
 for deeper lane selection, specialist agents, skills, and prompts.
 
+Edit shared roles in `.agents/agents/`, skills in `.agents/skills/` and
+prompts in `.agents/prompts/`. Keep names and descriptions aligned with
+the native definitions in `.codex/agents/` and `.claude/agents/`.
+
 ## What this is
 
 Tocaia is a native macOS meeting assistant built from

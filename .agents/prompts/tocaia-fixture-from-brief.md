@@ -1,10 +1,9 @@
 # Tocaia Fixture From Briefing Prompt
 
 Use this prompt when turning a natural-language meeting briefing into a
-reproducible Tocaia audio fixture (or full scenario). The Claude Code
-mirror lives at `.claude/commands/tocaia-fixture.md` (`/tocaia-fixture`).
+reproducible Tocaia audio fixture (or full scenario).
 
-Always pair this with `.codex/skills/tocaia-validation-harness/SKILL.md`
+Always pair this with `.agents/skills/tocaia-validation-harness/SKILL.md`
 for the schema invariants and harness rules.
 
 ## Inputs to resolve
@@ -96,7 +95,7 @@ for the schema invariants and harness rules.
 
 ## See also
 
-- `.codex/skills/tocaia-validation-harness/SKILL.md` — invariants,
+- `.agents/skills/tocaia-validation-harness/SKILL.md` — invariants,
   full CLI surface, validation commands.
 - `TocaiaCore/Sources/TocaiaCore/Fixtures/MeetingScript.swift`
 - `TocaiaCore/Sources/TocaiaCore/Scenarios/Scenario.swift`

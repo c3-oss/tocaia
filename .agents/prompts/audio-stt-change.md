@@ -6,7 +6,7 @@ realtime transcription, pause behavior, or audio telemetry.
 1. Read `INTENT.md` (especially § *Principles* — audio-only-when-asked,
    pause-is-real — and the audio lines in § *In scope (current)* and
    § *Out of scope, intentionally*). Then read `AGENTS.md`,
-   `.codex/skills/tocaia-audio-stt/SKILL.md`, and
+   `.agents/skills/tocaia-audio-stt/SKILL.md`, and
    `docs/architecture/audio-stt.md`.
 2. Identify the exact source path affected:
    - microphone capture;

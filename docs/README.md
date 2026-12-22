@@ -16,7 +16,7 @@ When documents disagree, use this order:
 4. `README.md` and the rest of `docs/` - operational manual.
 5. Source code - executable detail for current behavior.
 6. `reference/` - background briefings and historical analysis.
-7. `.codex/` and `.claude/` - specialist agents, skills, prompts, hooks.
+7. `.agents/`, `.codex/` and `.claude/` - shared roles, skills, prompts, native definitions and hooks.
 
 If your work needs to override `../INTENT.md` to make sense, you are
 proposing a direction change. Surface that explicitly; don't do it

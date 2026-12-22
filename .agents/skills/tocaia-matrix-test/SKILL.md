@@ -24,8 +24,9 @@ reports.
    `matrices/` and reuse a matching template. For a new template,
    start with `just ctl matrix sample-config`.
 2. Verify a spoken `<scenario-id>.wav` in the chosen fixtures directory
-   for each scenario. If generation is in scope, `/tocaia-fixture`
-   can create speech through live TTS. Keep scripts separate from
+   for each scenario. For requested speech generation, follow
+   `.agents/prompts/tocaia-fixture-from-brief.md` with explicit approval
+   for live TTS. Keep scripts separate from
    `<script-id>.metadata.json`. The runner reads the WAV and optional
    expectations sidecar.
 3. Inspect `<scenario-id>.expectations.json`. Use `mustMatch` and
