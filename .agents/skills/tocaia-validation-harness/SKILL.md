@@ -114,4 +114,4 @@ as private meeting data.
 Use `tocaia-harness-reviewer` for changes across fixture generation,
 scenario checks, coordinator lifecycle or matrix grading. See
 `docs/agents.md` and `docs/architecture/audio-stt.md` for related
-boundaries. Keep the Codex and Claude harness guides aligned.
+boundaries.

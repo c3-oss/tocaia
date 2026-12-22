@@ -223,9 +223,9 @@ order:
 3. [`docs/agents.md`](docs/agents.md) — deeper orientation, decision
    checklist, where each specialist agent lives.
 
-Specialist agents, skills, and task prompts live under `.codex/` and
-`.claude/`. They all point back to `INTENT.md`; if you find a path
-reference that doesn't exist, that is a bug — report it.
+Shared specialist roles, skills and task prompts live in `.agents/`.
+Codex and Claude Code load the roles through `.codex/agents/` and
+`.claude/agents/`. Report any broken references to `INTENT.md`.
 
 
 ## Releases

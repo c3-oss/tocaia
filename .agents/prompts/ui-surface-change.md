@@ -8,7 +8,7 @@ onboarding, shortcuts, localization, or screenshots.
    native to the bone, transparent capture, one key to disappear — and
    the menu-bar / suggestion-card lines in § *What tocaia is* and
    § *What tocaia is not*). Then read `AGENTS.md`,
-   `.codex/skills/tocaia-ui-shell/SKILL.md`,
+   `.agents/skills/tocaia-ui-shell/SKILL.md`,
    `docs/architecture/app-shell.md`, and `docs/design/surfaces.md`.
 2. Identify the affected surface:
    - menu bar;

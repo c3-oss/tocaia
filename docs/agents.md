@@ -15,7 +15,7 @@ When documents disagree, the higher source wins:
 4. `README.md` and the rest of `docs/` - operational manual.
 5. Source code - executable detail for current behavior.
 6. `reference/` - background briefings and historical analysis.
-7. `.codex/` and `.claude/` - specialist agents, skills, prompts, hooks.
+7. `.agents/`, `.codex/` and `.claude/` - shared roles, skills, prompts, native definitions and hooks.
 
 If your work needs to override `../INTENT.md` to make sense, you are
 proposing a direction change. Surface that explicitly; don't do it
@@ -70,7 +70,7 @@ the code. That discomfort is usually the right design feedback.
 
 - Read `../AGENTS.md`.
 - Read `development.md`.
-- Skill: `.codex/skills/tocaia-dev-workflow/SKILL.md`.
+- Skill: `.agents/skills/tocaia-dev-workflow/SKILL.md`.
 - Specialist agent: `tocaia-architect`.
 
 ### App shell and UI
@@ -79,7 +79,7 @@ the code. That discomfort is usually the right design feedback.
 - Read `design/surfaces.md`.
 - Source starts in `Tocaia/TocaiaApp.swift`,
   `Tocaia/AppDelegate.swift`, and `TocaiaUI/Sources/TocaiaUI/`.
-- Skill: `.codex/skills/tocaia-ui-shell/SKILL.md`.
+- Skill: `.agents/skills/tocaia-ui-shell/SKILL.md`.
 - Specialist agent: `tocaia-ui-reviewer`.
 
 ### Audio and STT
@@ -89,7 +89,7 @@ the code. That discomfort is usually the right design feedback.
   `TocaiaCore/Sources/TocaiaCore/Services/RealtimeTranscriptService.swift`,
   `TocaiaCore/Sources/TocaiaCore/Audio/`, and
   `TocaiaCore/Sources/TocaiaCore/STT/`.
-- Skill: `.codex/skills/tocaia-audio-stt/SKILL.md`.
+- Skill: `.agents/skills/tocaia-audio-stt/SKILL.md`.
 - Specialist agent: `tocaia-audio-stt-reviewer`.
 
 ### LLM suggestions and summaries
@@ -98,7 +98,7 @@ the code. That discomfort is usually the right design feedback.
 - Source starts in `TocaiaCore/Sources/TocaiaCore/Services/LLMSuggestionService.swift`,
   `TocaiaCore/Sources/TocaiaCore/LLM/`, and
   `TocaiaCore/Sources/TocaiaCore/Services/LLMConfigStore.swift`.
-- Skill: `.codex/skills/tocaia-mcp-llm/SKILL.md`.
+- Skill: `.agents/skills/tocaia-mcp-llm/SKILL.md`.
 - Specialist agent: `tocaia-mcp-llm-reviewer`.
 
 ### MCP
@@ -107,7 +107,7 @@ the code. That discomfort is usually the right design feedback.
 - Source starts in `TocaiaCore/Sources/TocaiaCore/Services/MCPHostService.swift`,
   `TocaiaCore/Sources/TocaiaCore/MCP/`, and
   `TocaiaCore/Sources/tocaiactl/Commands/MCPCommand.swift`.
-- Skill: `.codex/skills/tocaia-mcp-llm/SKILL.md`.
+- Skill: `.agents/skills/tocaia-mcp-llm/SKILL.md`.
 - Specialist agent: `tocaia-mcp-llm-reviewer`.
 
 ### Persistence and configuration
@@ -116,7 +116,7 @@ the code. That discomfort is usually the right design feedback.
 - Source starts in `TocaiaCore/Sources/TocaiaCore/Persistence/`,
   `TocaiaCore/Sources/TocaiaCore/Services/SwiftDataMeetingStore.swift`,
   and `TocaiaCore/Sources/TocaiaCore/Persistence/ConfigFileStore.swift`.
-- Skill: `.codex/skills/tocaia-persistence-config/SKILL.md`.
+- Skill: `.agents/skills/tocaia-persistence-config/SKILL.md`.
 - Specialist agent: `tocaia-architect`.
 
 ### Validation harness (fixtures, scenarios, terminal meeting and matrices)
@@ -129,12 +129,11 @@ the code. That discomfort is usually the right design feedback.
   `TocaiaCore/Sources/TocaiaCore/Meeting/`,
   `TocaiaCore/Sources/TocaiaCore/Matrix/` and the matching
   `TocaiaCore/Sources/tocaiactl/Commands/{Fixtures,Scenarios,Meeting,Matrix}Command.swift`.
-- Skill: `.codex/skills/tocaia-validation-harness/SKILL.md` and
-  `.claude/skills/tocaia-validation-harness/SKILL.md`.
+- Skill: `.agents/skills/tocaia-validation-harness/SKILL.md`.
 - Specialist agent: `tocaia-harness-reviewer`.
 - Slash command (Claude Code): `/tocaia-fixture` — briefing →
   `MeetingScript`/`Scenario` JSON → audio.
-- Skill: `.claude/skills/tocaia-matrix-test/SKILL.md` — run a model ×
+- Skill: `.agents/skills/tocaia-matrix-test/SKILL.md` — run a model ×
   scenario matrix over existing fixtures and render comparative tables
   and bar charts.
 - Slash command (Claude Code): `/tocaia-matrix` — run a model × scenario
@@ -163,13 +162,19 @@ changes in both suites. See [core](architecture/core.md) for ordering.
 
 - Read `README.md` first to understand the docs hierarchy.
 - Check every command, path, and implementation claim against source.
-- Skill: `.codex/skills/tocaia-dev-workflow/SKILL.md`.
+- Skill: `.agents/skills/tocaia-dev-workflow/SKILL.md`.
 - Specialist agent: `tocaia-docs-reviewer`.
 
 ## Specialist agents
 
-Each specialist has a `.codex/agents/<name>.toml` definition and a
-`.claude/agents/<name>.md` mirror.
+Each specialist has one role in `.agents/agents/<name>.md` with a YAML
+name and description. Keep these fields in sync with the native definitions
+in `.codex/agents/<name>.toml` and `.claude/agents/<name>.md`. Both load
+the role from the repository root. Tool access, skill preloading and
+reasoning effort belong in the native definitions.
+
+`.codex/config.toml` enables agents with two concurrent threads per session.
+Codex specialists inherit the session model.
 
 | Agent | Scope | Writes code? | Read first |
 | --- | --- | --- | --- |
@@ -179,14 +184,15 @@ Each specialist has a `.codex/agents/<name>.toml` definition and a
 | `tocaia-mcp-llm-reviewer` | MCP supervision, tool allowlists, LLM providers, credentials, `tocaiactl` | no | `tocaia-mcp-llm`, `architecture/mcp.md` |
 | `tocaia-docs-reviewer` | Drift between docs, source, README, and agent guidance | no | this file, `docs/README.md` |
 | `tocaia-test-runner` | Focused validation commands and concise failure reports | no | `tocaia-dev-workflow` |
-| `tocaia-harness-reviewer` | TTS fixtures, scenario assertions, terminal meeting emulator, harness CLI | no | `tocaia-validation-harness`, `development.md` harness sections |
+| `tocaia-harness-reviewer` | TTS fixtures, scenario assertions, terminal meeting emulator, matrices, harness CLI | no | `tocaia-validation-harness`, `development.md` harness sections |
 
 If one subsystem changes, use the matching reviewer. If a change spans
 subsystems or public boundaries, use `tocaia-architect` first.
 
 ## Skills
 
-Reusable skills live in `.codex/skills/`:
+Reusable skills live in `.agents/skills/`. The `.claude/skills` symlink
+points to that directory.
 
 - `tocaia-dev-workflow` - repository orientation, command selection,
   validation lanes, dependency and documentation expectations.
@@ -199,12 +205,14 @@ Reusable skills live in `.codex/skills/`:
 - `tocaia-persistence-config` - SwiftData meeting memory, config file,
   permissions, local credential trade-offs.
 - `tocaia-validation-harness` - TTS audio fixtures, scenario
-  assertions, terminal meeting emulator, and the matching `tocaiactl`
-  subcommands.
+  assertions, terminal meeting emulator, model matrices and the matching
+  `tocaiactl` subcommands.
+- `tocaia-matrix-test` - compare models across scenarios and interpret
+  matrix reports.
 
 ## Prompts
 
-Task-shaped prompts live in `.codex/prompts/`:
+Task-shaped prompts live in `.agents/prompts/`:
 
 - `audio-stt-change.md` - checklist for audio capture and realtime STT work.
 - `mcp-llm-change.md` - checklist for MCP, LLM, credentials, and CLI probes.
@@ -223,7 +231,10 @@ Claude Code-only commands live in `../.claude/commands/`:
   stub|openai] [--scenario]` - expands a natural-language briefing
   into a `MeetingScript` (or full `Scenario`) JSON, validates it
   against the schema, and runs `tocaiactl fixtures generate-audio`.
-  Mirror prompt for Codex: `.codex/prompts/tocaia-fixture-from-brief.md`.
+  This command defaults to spoken audio. The shared prompt
+  `.agents/prompts/tocaia-fixture-from-brief.md` defaults to offline tones.
+- `/tocaia-matrix` runs a requested model comparison and summarizes the
+  results using `tocaia-matrix-test`.
 
 ## What you should never silently do
 
@@ -232,10 +243,8 @@ Claude Code-only commands live in `../.claude/commands/`:
 - Move, rename, or restructure `../INTENT.md` without updating every
   reference (`../README.md`, `../AGENTS.md`, `../CLAUDE.md`,
   `README.md`, this file, the SessionStart hook in
-  `../.claude/settings.json`, every `../.claude/agents/*.md`, every
-  `../.claude/skills/*/SKILL.md`, every `../.claude/commands/*.md`,
-  every `../.codex/agents/*.toml`, every `../.codex/skills/*/SKILL.md`,
-  and every `../.codex/prompts/*.md`).
+  `../.claude/settings.json`, shared roles, skills and prompts under
+  `../.agents/`, and commands in `../.claude/commands/`).
 - Start audio capture at app launch.
 - Move Core Audio, persistence, networking, or provider DTOs into `TocaiaUI`.
 - Import SwiftUI or AppKit from `TocaiaCore`.

@@ -6,7 +6,7 @@ meeting summaries, credentials, or `tocaiactl`.
 1. Read `INTENT.md` (especially § *Principles* — read-only by default,
    local by default — § *What tocaia is not* — not write-capable — and
    the MCP / LLM / credentials lines in § *In scope (current)*). Then
-   read `AGENTS.md`, `.codex/skills/tocaia-mcp-llm/SKILL.md`,
+   read `AGENTS.md`, `.agents/skills/tocaia-mcp-llm/SKILL.md`,
    `docs/architecture/mcp.md`, and `docs/architecture/intelligence.md`.
 2. Identify the exact public contract affected:
    - MCP server config;
