@@ -303,6 +303,13 @@ in the relevant markdown doc, not in code. Apply the same rule to commits
 and pull requests: the *why* belongs in the PR description; keep the code
 itself clean.
 
+## Issues, pull requests and the board
+
+Use the [`project-board`](.agents/skills/project-board/SKILL.md) skill when work
+is asked for, found, started, blocked, handed over or finished. It has the
+format of issues and pull requests, the labels and the cards on the board named
+in `.github/board`. Merge only when the owner says so explicitly.
+
 ## Commits and pull requests
 
 Write commit messages in English. Do not commit unless the operator
