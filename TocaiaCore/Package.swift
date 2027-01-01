@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "TocaiaCore", targets: ["TocaiaCore"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk", from: "0.12.1"),
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk", from: "1.0.0"),
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0"),
         .package(url: "https://github.com/rensbreur/SwiftTUI.git", branch: "main"),
     ],
